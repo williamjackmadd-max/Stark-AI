@@ -1,15 +1,24 @@
 # Stark AI
 
-A fan-made project exploring AI character conversations with Groq. This repository contains the project homepage, published with GitHub Pages.
+A fan-made voice chat app for AI character conversations, powered by Groq. The Node server serves the page and its `/api/chat` endpoint together, so deploy the app as a web service rather than as a static GitHub Pages site.
 
-## Publish the site
+## Deploy on Render
 
-1. In the repository, open **Settings → Pages**.
-2. Under **Build and deployment**, choose **GitHub Actions** as the source.
-3. The included workflow deploys the site on pushes to `main`. Once the first deployment finishes, the site is available at:
-   `https://williamjackmadd-max.github.io/Stark-AI/`
+1. In Render, choose **New → Blueprint** and connect this repository.
+2. Render reads `render.yaml` and creates the web service. Provide a `GROQ_API_KEY` when prompted.
+3. Deploy the service and open the URL Render assigns to it.
 
-The site is a static project homepage. Keep Groq API credentials on a trusted server; never put a private API key in browser code or commit it to this repository.
+The app uses `openai/gpt-oss-120b` by default. Set `GROQ_MODEL` on the service to use a different model. Keep `GROQ_API_KEY` in Render's environment settings; never put it in browser code or commit it.
+
+## Run locally
+
+Requires Node.js 20 or newer. Set `GROQ_API_KEY` in your shell, then run:
+
+```sh
+npm start
+```
+
+Open `http://localhost:3000`.
 
 ## Disclaimer
 
