@@ -8,7 +8,7 @@ const TRAITS = {"Edith": "calm, precise and quick, like a trusted security aide"
 const hits = new Map(); // simple per-visitor limit: 20 requests a minute
 
 function send(res, code, body, type = 'application/json') {
-  res.writeHead(code, { 'Content-Type': type });
+  res.writeHead(code, { 'Content-Type': type, 'Cache-Control': 'no-store' });
   res.end(type === 'application/json' ? JSON.stringify(body) : body);
 }
 
